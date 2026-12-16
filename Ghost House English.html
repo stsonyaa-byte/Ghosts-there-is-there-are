@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ghost House English</title>
+<meta name="claude:search" content="A gamified English practice page for elementary learners (A1-A2) about ghosts and haunted houses. Learners listen to 17 vocabulary words with Ukrainian translations and play quizzes on There is/There are, questions and negatives. Spooky but friendly look, like a classroom Halloween game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f1ecff;--card:#fff;--tx:#241a47;--mut:#6a5f92;--ac:#6c3ff5;--ac2:#ffb300;--ok:#1f9a55;--bad:#d03a55;--line:#d9d0f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120e24;--card:#211a3d;--tx:#f1ecff;--mut:#b3a8dc;--ac:#9c7bff;--line:#3a3063;--ok:#4fd18b;--bad:#ff7d93}}
+:root[data-theme="dark"]{--bg:#120e24;--card:#211a3d;--tx:#f1ecff;--mut:#b3a8dc;--ac:#9c7bff;--line:#3a3063;--ok:#4fd18b;--bad:#ff7d93}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 "Baloo 2","Trebuchet MS",Verdana,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px}
+header h1{margin:0;font-size:1.6rem;flex:1;min-width:200px;line-height:1.1}
+.gh{font-size:2.6rem;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.gh{animation:none}}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 12px;font-weight:700}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
+nav button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+section{display:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+section.on{display:block}
+h2{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.w{border:2px solid var(--line);border-radius:14px;padding:10px}
+.w .e{font-size:2rem}
+.w b{font-size:1.15rem}
+.w .u{color:var(--mut)}
+.w small{display:block;margin:4px 0;font-style:italic}
+.b{border:0;background:var(--ac);color:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.b.alt{background:var(--ac2);color:#2b1d00}
+.sp{border:2px solid var(--line);background:transparent;color:var(--tx);border-radius:10px;padding:2px 9px;cursor:pointer;font-size:1rem}
+.q{font-size:1.3rem;font-weight:700;margin:10px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opts button{border:2px solid var(--line);background:transparent;color:var(--tx);border-radius:12px;padding:12px;font:inherit;font-size:1.05rem;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ac)}
+.opts .ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts .no{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{min-height:1.6em;font-weight:700;margin:8px 0}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac2);transition:width .3s}
+table{border-collapse:collapse;width:100%}
+td,th{border:2px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--ac);color:#fff}
+.scene{font-size:2rem;background:#1b1436;color:#fff;border-radius:14px;padding:12px;line-height:1.5;word-break:break-all}
+.scene div{margin:2px 0}
+.tray{min-height:54px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tray button{border:2px solid var(--ac);background:transparent;color:var(--tx);border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer}
+input[type=text]{font:inherit;font-size:1.2rem;padding:8px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--tx);width:min(100%,320px)}
+.big{font-size:3rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="gh">👻</span><h1>Ghost House English</h1><span class="stat">⭐ <span id="xp">0</span></span><span class="stat" id="lvl">👻 Baby Ghost</span></header>
+<nav id="nav"></nav>
+
+<section id="words"><h2>📖 Words</h2><p>Tap 🔊 to listen. <button class="b alt" id="all">▶ Play all words</button></p><div class="grid" id="wg"></div></section>
+
+<section id="gram"><h2>📘 Grammar: There is / There are</h2>
+<table><tr><th></th><th>Singular (1)</th><th>Plural (2+)</th></tr>
+<tr><td>＋</td><td>There is a ghost.</td><td>There are some ghosts.</td></tr>
+<tr><td>－</td><td>There isn’t a ghost.</td><td>There aren’t any ghosts.</td></tr>
+<tr><td>？</td><td>Is there a ghost?</td><td>Are there any ghosts?</td></tr>
+<tr><td>Short answers</td><td>Yes, there is. / No, there isn’t.</td><td>Yes, there are. / No, there aren’t.</td></tr></table>
+<p>💡 <b>a / an</b> + one thing (a tap, an article). <b>some</b> = in ＋ sentences. <b>any</b> = in － and ？ sentences.</p>
+<p>Listen: <button class="sp" data-s="There is a haunted house nearby.">🔊 There is a haunted house nearby.</button> <button class="sp" data-s="Are there any ghosts in the building?">🔊 Are there any ghosts in the building?</button> <button class="sp" data-s="There aren't any guests in the hotel.">🔊 There aren’t any guests in the hotel.</button></p>
+<p>Now play the games! 🎮</p></section>
+
+<section id="wq"></section>
+<section id="vg"></section>
+<section id="ia"></section>
+<section id="la"></section>
+<section id="wo"></section>
+<section id="sp"></section>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var xp=0,LV=["👻 Baby Ghost","🕯️ Ghost Hunter","🦇 Spooky Pro","🏰 Ghost Master"];
+function add(n){xp+=n;$("#xp").textContent=xp;$("#lvl").textContent=LV[Math.min(3,Math.floor(xp/60))]}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var V=[
+["nearby","поблизу","📍","There is a haunted house nearby."],
+["a haunted house","будинок із привидами","🏚️","There is a haunted house in my town."],
+["believe in","вірити в","🤔","Do you believe in ghosts?"],
+["ghosts","привиди","👻","There are some ghosts in the old castle."],
+["guests","гості, відвідувачі","🧳","There are some guests in the hotel."],
+["buildings","будівлі","🏢","There are some old buildings in the street."],
+["move","рухатися, переїжджати","🚶","The chair can move!"],
+["article","стаття","📰","I read an article about ghosts."],
+["famous","відомий, знаменитий","🌟","It is a famous house."],
+["appear in","з’являтися в","🫥","The ghost can appear in the kitchen."],
+["be asleep","спати, бути уві сні","😴","The guests are asleep."],
+["be situated","бути розташованим","🗺️","The hotel is situated near the lake."],
+["the shape of a man","фігура чоловіка","🧍","I see the shape of a man."],
+["float towards","плисти (у повітрі) до","🎈","The ghost can float towards the door."],
+["tap","кран","🚰","There is a tap in the kitchen."],
+["suddenly","раптом, несподівано","⚡","Suddenly the light goes out."],
+["strange","дивний, незвичайний","🔮","There is a strange noise."]];
+var tabs=[["words","📖 Words"],["gram","📘 Grammar"],["wq","🎯 Word quiz"],["vg","🧩 Vocab gap"],["ia","✅ Is / Are"],["la","👀 Look & answer"],["wo","🔤 Word order"],["sp","✍️ Spelling"]];
+tabs.forEach(function(t,i){var b=document.createElement("button");b.textContent=t[1];b.onclick=function(){go(t[0])};b.id="t_"+t[0];$("#nav").appendChild(b)});
+function go(id){tabs.forEach(function(t){$("#"+t[0]).classList.toggle("on",t[0]==id);$("#t_"+t[0]).classList.toggle("on",t[0]==id)})}
+document.addEventListener("click",function(e){var s=e.target.getAttribute&&e.target.getAttribute("data-s");if(s)say(s)});
+/* words */
+V.forEach(function(v){var d=document.createElement("div");d.className="w";d.innerHTML='<div class="e">'+v[2]+'</div><b>'+v[0]+'</b> <button class="sp" data-s="'+v[0]+'" aria-label="Listen">🔊</button><div class="u">'+v[1]+'</div><small>'+v[3]+' <button class="sp" data-s="'+v[3]+'" aria-label="Listen to sentence">🔊</button></small>';$("#wg").appendChild(d)});
+$("#all").onclick=function(){speechSynthesis.cancel();V.forEach(function(v){var u=new SpeechSynthesisUtterance(v[0]);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u)});add(2)};
+/* quiz engine: item = {q, o:[options], a:answer, say?} */
+function quiz(id,title,items,intro){
+ var el=$("#"+id),i=0,s=0,list=sh(items),lock=false;
+ function show(){
+  if(i>=list.length){var st=s>=list.length*.8?"🏆":s>=list.length*.5?"👍":"💪";el.innerHTML='<h2>'+title+'</h2><div class="big">'+st+'</div><p class="q">Score: '+s+' / '+list.length+'</p><button class="b">🔁 Play again</button>';add(10);el.querySelector("button").onclick=function(){i=0;s=0;list=sh(items);show()};return}
+  var it=list[i];lock=false;
+  el.innerHTML='<h2>'+title+'</h2><p>'+(intro||"")+'</p><div class="bar"><i style="width:'+(i/list.length*100)+'%"></i></div><p class="q">'+it.q+(it.say?' <button class="sp" data-s="'+it.say+'">🔊</button>':'')+'</p><div class="opts"></div><div class="fb"></div><button class="b alt" hidden>Next ➜</button>';
+  var box=el.querySelector(".opts"),fb=el.querySelector(".fb"),nx=el.querySelector(".alt");
+  sh(it.o).forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){
+   if(lock)return;lock=true;
+   if(o==it.a){b.className="ok";fb.textContent="✨ Great! +5";s++;add(5)}else{b.className="no";fb.textContent="Oops! Answer: "+it.a;[].forEach.call(box.children,function(x){if(x.textContent==it.a)x.className="ok"})}
+   [].forEach.call(box.children,function(x){x.disabled=true});nx.hidden=false;nx.focus()};box.appendChild(b)});
+  nx.onclick=function(){i++;show()}}
+ show()}
+/* 1 word quiz */
+var wi=[];V.forEach(function(v){
+ var o1=sh(V.filter(function(x){return x!=v})).slice(0,3).map(function(x){return x[1]}).concat([v[1]]);
+ wi.push({q:v[2]+' What does “'+v[0]+'” mean?',o:o1,a:v[1],say:v[0]});
+ var o2=sh(V.filter(function(x){return x!=v})).slice(0,3).map(function(x){return x[0]}).concat([v[0]]);
+ wi.push({q:'Choose the English word: “'+v[1]+'”',o:o2,a:v[0]})});
+quiz("wq","🎯 Word quiz",sh(wi).slice(0,12),"Translate the words.");
+/* 2 vocab gap */
+function g(q,a,o){return{q:q,a:a,o:o}}
+var vo=["nearby","believe in","is situated","article","famous","is asleep","shape","float","Suddenly","strange","guests","tap"];
+quiz("vg","🧩 Vocab gap",[
+ g("There is a haunted house ___.","nearby",["nearby","strange","article","famous"]),
+ g("Many people ___ ghosts.","believe in",["believe in","is situated","nearby","famous"]),
+ g("The hotel ___ near the lake.","is situated",["is situated","believe in","strange","article"]),
+ g("I read an ___ about a ghost.","article",["article","guests","tap","shape"]),
+ g("It is a ___ castle. Everybody knows it.","famous",["famous","asleep","nearby","tap"]),
+ g("Shh! The baby ___.","is asleep",["is asleep","float","is situated","believe in"]),
+ g("I can see the ___ of a man.","shape",["shape","article","tap","guests"]),
+ g("The ghost can ___ towards the window.","float",["float","believe","appear","nearby"]),
+ g("___ the door opens!","Suddenly",["Suddenly","Nearby","Famous","Strange"]),
+ g("What a ___ noise!","strange",["strange","famous","asleep","nearby"]),
+ g("The hotel has many ___.","guests",["guests","tap","article","shape"]),
+ g("Turn off the ___, please.","tap",["tap","guests","ghost","article"])],"Pick the right word.");
+/* 3 is/are */
+function h(q,a,b,c){return{q:q,a:a,o:[a,b,c]}}
+quiz("ia","✅ Is / Are",[
+ h("___ a haunted house nearby.","There is","There are","There isn’t"),
+ h("___ some guests in the hotel.","There are","There is","There isn’t"),
+ h("___ any ghosts in my room.","There aren’t","There isn’t","There is"),
+ h("___ a tap in the garden.","There isn’t","There aren’t","There are"),
+ h("___ there a ghost in the house?","Is","Are","Do"),
+ h("___ there any buildings nearby?","Are","Is","Has"),
+ h("Is there a strange noise? — No, ___","there isn’t","there aren’t","there is"),
+ h("Are there any ghosts? — Yes, ___","there are","there is","there aren’t"),
+ h("There ___ some famous buildings here.","are","is","isn’t"),
+ h("There aren’t ___ guests today.","any","a","an"),
+ h("There is ___ article in the book.","an","a","any"),
+ h("There ___ any guests. They are asleep.","aren’t","isn’t","is")],"Choose the correct form.");
+/* 4 look & answer */
+(function(){
+ var S=[["ghost","👻",1,1],["candle","🕯️",3,0],["bat","🦇",2,0],["spider","🕷️",0,0],["pumpkin","🎃",0,1],["key","🗝️",1,1],["tap","🚰",0,1],["book","📖",4,0]];
+ var vow=function(w){return"aeiou".indexOf(w[0])>-1};
+ var items=S.map(function(x){
+  var q,ok;
+  if(x[3]){q="Is there "+(vow(x[0])?"an ":"a ")+x[0]+"?";ok=x[2]>=1?"Yes, there is.":"No, there isn’t."}
+  else{q="Are there any "+x[0]+"s?";ok=x[2]>=1?"Yes, there are.":"No, there aren’t."}
+  return{q:q,say:q,a:ok,o:["Yes, there is.","No, there isn’t.","Yes, there are.","No, there aren’t."].filter(function(o){return x[3]?o.indexOf("is")>-1:o.indexOf("are")>-1})}});
+ var scene='<div class="scene" aria-label="A spooky room">'+S.map(function(x){return x[2]?'<div>'+Array(x[2]+1).join(x[1])+'</div>':""}).join("")+'</div>';
+ quiz("la","👀 Look & answer",items,"Look at the room. Answer the question.");
+ var el=$("#la");new MutationObserver(function(){if(!el.querySelector(".scene")&&el.querySelector(".opts")){el.querySelector("h2").insertAdjacentHTML("afterend",scene)}}).observe(el,{childList:true});
+ el.innerHTML="";quiz("la","👀 Look & answer",items,"Look at the room. Answer the question.");
+})();
+/* 5 word order */
+(function(){
+ var el=$("#wo"),L=["There is a haunted house nearby.","Are there any ghosts in the building?","There aren’t any guests in the room.","Is there a strange tap?","There are some famous buildings in the town.","Is there a ghost in the kitchen?","There isn’t a man in the house.","Suddenly there is a ghost in the room."],i=0,s=0,pool=sh(L),pick=[];
+ function show(){
+  if(i>=pool.length){el.innerHTML='<h2>🔤 Word order</h2><div class="big">🎉</div><p class="q">'+s+' / '+pool.length+'</p><button class="b">🔁 Play again</button>';add(10);el.querySelector("button").onclick=function(){i=0;s=0;pool=sh(L);show()};return}
+  var w=pool[i].split(" "),pl=[];pick=[];
+  el.innerHTML='<h2>🔤 Word order</h2><p>Tap the words in the right order.</p><div class="bar"><i style="width:'+(i/pool.length*100)+'%"></i></div><div class="tray" id="ans"></div><div class="tray" id="bank"></div><div class="fb"></div><button class="b" id="ck">Check ✔</button> <button class="b alt" id="rs">Reset ↺</button> <button class="sp" id="nx" hidden>Next ➜</button>';
+  var ans=$("#ans"),bank=$("#bank"),fb=el.querySelector(".fb");
+  function draw(){ans.innerHTML="";bank.innerHTML="";
+   pl.forEach(function(o){var b=document.createElement("button");b.textContent=o.t;b.onclick=function(){pl.splice(pl.indexOf(o),1);draw()};ans.appendChild(b)});
+   bs.forEach(function(o){if(pl.indexOf(o)<0){var b=document.createElement("button");b.textContent=o.t;b.onclick=function(){pl.push(o);draw()};bank.appendChild(b)}})}
+  var bs=sh(w.map(function(t,k){return{t:t}}));
+  draw();
+  $("#rs").onclick=function(){pl=[];draw()};
+  $("#ck").onclick=function(){var r=pl.map(function(o){return o.t}).join(" ");
+   if(r==pool[i]){fb.textContent="✨ Perfect! +8";s++;add(8);say(pool[i]);$("#ck").hidden=true;$("#nx").hidden=false}else fb.textContent="Not yet. Try again! 🔎"};
+  $("#nx").onclick=function(){i++;show()}}
+ show()})();
+/* 6 spelling */
+(function(){
+ var el=$("#sp"),i=0,s=0,pool=sh(V);
+ function show(){
+  if(i>=pool.length){el.innerHTML='<h2>✍️ Spelling</h2><div class="big">🏆</div><p class="q">'+s+' / '+pool.length+'</p><button class="b">🔁 Play again</button>';add(10);el.querySelector("button").onclick=function(){i=0;s=0;pool=sh(V);show()};return}
+  var v=pool[i],tries=0;
+  el.innerHTML='<h2>✍️ Spelling</h2><div class="bar"><i style="width:'+(i/pool.length*100)+'%"></i></div><div class="big">'+v[2]+'</div><p class="q">'+v[1]+' <button class="sp" data-s="'+v[0]+'">🔊</button></p><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the English word"> <button class="b" id="ck">Check ✔</button> <button class="b alt" id="hn">💡 Hint</button><div class="fb"></div><button class="sp" id="nx" hidden>Next ➜</button>';
+  var inp=$("#in"),fb=el.querySelector(".fb");
+  function chk(){var a=inp.value.trim().toLowerCase();
+   if(a==v[0]){fb.textContent="✨ Correct! +6";s++;add(6);say(v[0]);$("#ck").hidden=true;$("#nx").hidden=false}
+   else{tries++;fb.textContent=tries>1?"Answer: "+v[0]:"Try again! 🔎";if(tries>1){$("#ck").hidden=true;$("#nx").hidden=false}}}
+  $("#ck").onclick=chk;inp.onkeydown=function(e){if(e.key=="Enter")chk()};
+  $("#hn").onclick=function(){fb.textContent="Starts with “"+v[0][0]+"…” ("+v[0].length+" letters)"};
+  $("#nx").onclick=function(){i++;show()};inp.focus()}
+ show()})();
+go("words");
+</script>
+</body>
+</html>
